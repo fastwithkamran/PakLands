@@ -38,25 +38,43 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(async () => {
+let isConnected = false;
+
+const connectDB = async () => {
+  if (isConnected) {
+    console.log("Using cached MongoDB connection");
+    return;
+  }
+
+  try {
+    const db = await mongoose.connect(process.env.MONGODB_URI);
+    isConnected = db.connections[0].readyState;
     console.log("MongoDB Atlas Connected");
 
     await handleSeedLocations();
+  } catch (err) {
+    console.error("Database Connection Failed", err);
+    throw err;
+  }
+};
 
-    app.use("/user", authRoute);
-    app.use("/property", propertyRoute);
-    app.use("/location", locationRoute);
-    app.use("/profile", profileRoute);
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ msg: "DataBase Connection Failed!" });
+    console.error(error);
+  }
+});
 
-    if (process.env.NODE_ENV !== "production") {
-      app.listen(PORT, () => console.log("Server Started at ", PORT));
-    }
-  })
-  .catch((err) => {
-    console.log("Database Connection Failed", err);
-    process.exit(1);
-  });
+app.use("/user", authRoute);
+app.use("/property", propertyRoute);
+app.use("/location", locationRoute);
+app.use("/profile", profileRoute);
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ msg: "Server is Active" });
+});
 
 module.exports = app;
