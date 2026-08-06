@@ -26,18 +26,44 @@ import {
   UserListings,
 } from "./pages";
 
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
-      <Route path="/" element={<Home />} />
+      {/* Default Routes */}
       <Route path="/search" element={<Search />} />
       <Route path="/about" element={<About />} />
-      <Route path="/create-listing" element={<CreateListing />} />
+      <Route path="/" element={<Home />} />
       <Route path="/listing-page/:id" element={<Listing />} />
+      {/* Auth Routes */}
       <Route path="/signup" element={<Signup />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/userListings" element={<UserListings />} />
+      {/* Protected User Routes */}
+      <Route
+        path="/create-listing"
+        element={
+          <ProtectedRoute>
+            <CreateListing />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/userListings"
+        element={
+          <ProtectedRoute>
+            <UserListings />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
     </Route>,
   ),
 );
