@@ -18,7 +18,7 @@ const PORT = 8000;
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://paklands-realestate-project.vercel.app",
+  "https://paklands-fastwithkamran.vercel.app",
 ];
 
 app.use(
@@ -39,7 +39,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGODB_URI)
   .then(async () => {
     console.log("MongoDB Atlas Connected");
 
