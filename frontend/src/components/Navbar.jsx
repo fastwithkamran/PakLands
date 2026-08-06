@@ -96,7 +96,7 @@ function Navbar() {
                 </button>
                 {open && (
                   <ul className="absolute bg-slate-600 text-white font-medium text-sm text-center rounded-md py-2 px-6 cursor-pointer opacity-80 mt-1 top-full right-0 w-44">
-                    <li>
+                    <li onClick={() => setOpen(!open)}>
                       <Link
                         className="hover:bg-red-800 hover:font-bold hover:px-1 rounded-md"
                         to="/profile"
@@ -105,7 +105,7 @@ function Navbar() {
                       </Link>
                     </li>
                     <hr />
-                    <li>
+                    <li onClick={() => setOpen(!open)}>
                       <Link
                         className="hover:bg-red-800 hover:font-bold rounded-md"
                         to="/create-listing"
@@ -114,7 +114,7 @@ function Navbar() {
                       </Link>
                     </li>
                     <hr />
-                    <li>
+                    <li onClick={() => setOpen(!open)}>
                       <Link
                         className="hover:bg-red-800 hover:font-bold hover:px-1 rounded-md"
                         to="/userListings"
@@ -123,7 +123,7 @@ function Navbar() {
                       </Link>
                     </li>
                     <hr />
-                    <li>
+                    <li onClick={() => setOpen(!open)}>
                       <button
                         className="hover:bg-red-800 hover:font-bold hover:px-1 rounded-md"
                         type="button"
