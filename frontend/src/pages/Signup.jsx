@@ -54,23 +54,28 @@ function Signup() {
         formData.append("avator", data.avator[0]);
       }
 
-      const response = await fetch("/api/user/signup", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/user/signup`,
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       const result = await response.json();
 
       if (response.ok) {
         navigate("/");
         dispatch(loginSuccess(result));
+        toast.success("Welcome to PakLands!");
         reset();
       } else {
-        dispatch(loginFailure(result.msg));
+        dispatch(loginFailure(result.message));
+        toast.error(result.message);
       }
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      dispatch(loginFailure("Error failed to fetch API request"));
+      dispatch(loginFailure(error.message));
+      toast.error(error.message);
     }
   };
 

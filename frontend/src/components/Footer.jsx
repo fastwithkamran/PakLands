@@ -109,7 +109,15 @@ function Footer() {
       </div>
 
       <div className="text-sm border-t border-slate-200 text-center text-slate-700">
-        2026 Developed By <span className="font-bold">Kamran</span>
+        2026 Developed By{" "}
+        <a
+          target="_blank"
+          href="https://fastwithkamran.vercel.app"
+          rel="noopener noreferrer"
+          className="font-bold"
+        >
+          fastwithkamran
+        </a>
       </div>
     </>
   );

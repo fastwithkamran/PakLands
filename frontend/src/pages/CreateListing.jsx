@@ -34,46 +34,52 @@ function CreateListing() {
 
   const [loading, setLoading] = useState(false);
 
+  // verify jwt
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("/api/user/verify-auth", {
-          method: "GET",
-          credentials: "include",
-        });
+        const response = await fetch(
+          `${import.meta.env.VITE_FRONTEND_URL}/user/verify-auth`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
 
         const result = await response.json();
 
         if (!response.ok) {
           navigate("/");
-          toast.error(result.msg);
+          toast.error(result.message);
         }
       } catch (error) {
-        if (import.meta.env.VITE_ERROR === "development") console.error(error);
         navigate("/");
-        toast.error("Error failed to fetch API request");
+        toast.error(error.message);
       }
     };
     fetchData();
   }, [navigate]);
 
+  // get provinces for filter
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("/api/location/get-provinces");
+        const response = await fetch(
+          `${import.meta.env.VITE_FRONTEND_URL}/location/get-provinces`,
+        );
 
         if (response.ok) {
           const jsonResult = await response.json();
           setProvinces(jsonResult);
         }
       } catch (error) {
-        if (import.meta.env.VITE_ERROR === "development") console.error(error);
-        toast.error("Error failed to fetch API request");
+        toast.error(error.message);
       }
     };
     fetchData();
   }, [navigate]);
 
+  // get cities for filter
   useEffect(() => {
     if (!selectedProvince) {
       setCities([]);
@@ -83,7 +89,7 @@ function CreateListing() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `/api/location/get-cities?provinceName=${encodeURIComponent(selectedProvince)}`,
+          `${import.meta.env.VITE_FRONTEND_URL}/location/get-cities?provinceName=${encodeURIComponent(selectedProvince)}`,
         );
 
         if (response.ok) {
@@ -91,13 +97,13 @@ function CreateListing() {
           setCities(jsonResult);
         }
       } catch (error) {
-        if (import.meta.env.VITE_ERROR === "development") console.error(error);
-        toast.error("Error failed to fetch API request");
+        toast.error(error.message);
       }
     };
     fetchData();
   }, [selectedProvince]);
 
+  // get areas for filter
   useEffect(() => {
     if (!selectedCity) {
       setAreas([]);
@@ -107,7 +113,7 @@ function CreateListing() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `/api/location/get-areas?cityName=${encodeURIComponent(selectedCity)}`,
+          `${import.meta.env.VITE_FRONTEND_URL}/location/get-areas?cityName=${encodeURIComponent(selectedCity)}`,
         );
 
         if (response.ok) {
@@ -115,8 +121,7 @@ function CreateListing() {
           setAreas(jsonResult);
         }
       } catch (error) {
-        if (import.meta.env.VITE_ERROR === "development") console.error(error);
-        toast.error("Error failed to fetch API request");
+        toast.error(error.message);
       }
     };
     fetchData();
@@ -198,6 +203,11 @@ function CreateListing() {
         return;
       }
 
+      if (data.propertyImages.length < 3) {
+        toast.error("Upload Atleast 3 Property Images");
+        return;
+      }
+
       formData.append("title", data.title);
       formData.append("country", data.country);
       formData.append("province", data.province);
@@ -225,26 +235,28 @@ function CreateListing() {
 
       setLoading(true);
 
-      const response = await fetch("/api/property/createProperty", {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/property/createProperty`,
+        {
+          method: "POST",
+          body: formData,
+          credentials: "include",
+        },
+      );
 
       const result = await response.json();
 
       if (response.ok) {
         setDescriptionList([]);
         reset();
-        toast.success(result.msg);
+        toast.success(result.message);
         navigate("/search");
       } else {
-        toast.error(`Error ${result.msg}`);
+        toast.error(result.message);
       }
       setLoading(false);
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      toast.error("Error failed to fetch API request");
+      toast.error(error.message);
       setLoading(false);
     }
   };
@@ -253,7 +265,7 @@ function CreateListing() {
     <>
       <div className="mr-auto ml-2">
         <button
-          onClick = {() => navigate(-1)}
+          onClick={() => navigate(-1)}
           className="text-2xl font-medium text-slate-500 hover:text-blue-600"
         >
           Back

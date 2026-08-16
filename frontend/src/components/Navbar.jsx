@@ -28,33 +28,42 @@ function Navbar() {
     const urlParams = new URLSearchParams(location.search);
     const searchTermfromURL = urlParams.get("searchTerm");
 
-    if (searchTermfromURL) {
-      setSearchTerm(searchTermfromURL);
-    }
+    const SetSearch = () => {
+      if (searchTermfromURL) {
+        setSearchTerm(searchTermfromURL);
+      }
+    };
+
+    SetSearch();
   }, [location.search]);
 
   const handleLogOut = async () => {
     try {
       dispatch(deleteUserStart());
 
-      const response = await fetch("api/user/logout", {
-        method: "GET",
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/user/logout`,
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
 
       const result = await response.json();
       if (response.ok) {
         navigate("/");
-        toast.success("Logout Success");
         dispatch(deleteUserSuccess(result));
+        toast.success(result.message);
       } else {
-        dispatch(deleteUserFailure(result.msg));
+        dispatch(deleteUserFailure(result.message));
+        toast.error(result.message);
       }
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      dispatch(deleteUserFailure("Error failed to fetch API request"));
+      dispatch(deleteUserFailure(error.message));
+      toast.error(error.message);
     }
   };
+
   return (
     <>
       <header className="bg-slate-200 shadow-md">

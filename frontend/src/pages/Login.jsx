@@ -39,24 +39,30 @@ function Login() {
       formData.append("email", data.email);
       formData.append("password", data.password);
 
-      const response = await fetch("/api/user/login", {
-        method: "POST",
-        credentials: "include",
-        body: formData,
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/user/login`,
+        {
+          method: "POST",
+          credentials: "include",
+          body: formData,
+        },
+      );
 
       const result = await response.json();
 
       if (response.ok) {
         navigate("/");
         dispatch(loginSuccess(result));
+        toast.success("Login Success");
+
         reset();
       } else {
-        dispatch(loginFailure(result.msg));
+        dispatch(loginFailure(result.message));
+        toast.error(result.message);
       }
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      dispatch(loginFailure("Error failed to fetch API request"));
+      dispatch(loginFailure(error.message));
+      toast.error(error.message);
     }
   };
 

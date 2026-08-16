@@ -11,6 +11,7 @@ import {
   deleteUserSuccess,
   deleteUserFailure,
 } from "../redux/user/userSlice.js";
+import Loader from "../components/Loader.jsx";
 
 function Profile() {
   const navigate = useNavigate();
@@ -29,21 +30,24 @@ function Profile() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("/api/user/verify-auth", {
-          method: "GET",
-          credentials: "include",
-        });
+        const response = await fetch(
+          `${import.meta.env.VITE_FRONTEND_URL}/user/verify-auth`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
 
         const result = await response.json();
 
         if (!response.ok) {
           navigate("/login");
-          dispatch(deleteUserFailure(result.msg));
+          dispatch(deleteUserFailure(result.message));
+          toast.error(result.message);
         }
       } catch (error) {
-        if (import.meta.env.VITE_ERROR === "development") console.error(error);
         navigate("/");
-        toast.error("Error failed to fetch API request");
+        toast.error(error.message);
       }
     };
     fetchData();
@@ -67,7 +71,7 @@ function Profile() {
       dispatch(updateUserStart());
 
       const response = await fetch(
-        `/api/profile/profile-update/${currentUser._id}`,
+        `${import.meta.env.VITE_FRONTEND_URL}/profile/profile-update/${currentUser._id}`,
         {
           method: "PATCH",
           body: formData,
@@ -79,36 +83,42 @@ function Profile() {
 
       if (response.ok) {
         dispatch(updateUserSuccess(result));
+        toast.success(result.message);
+
         reset();
       } else {
-        dispatch(updateUserFailure(result.msg));
+        dispatch(updateUserFailure(result.message));
+        toast.error(result.message);
       }
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      dispatch(updateUserFailure("Error failed to fetch API request"));
+      dispatch(updateUserFailure(error.message));
     }
   };
 
   const handleAccountDelete = async () => {
     try {
       dispatch(deleteUserStart());
-      const response = await fetch(`/api/user/delete/${currentUser._id}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/user/delete/${currentUser._id}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
 
       const result = await response.json();
 
       if (response.ok) {
         navigate("/");
-        toast.success("Account Deleted");
         dispatch(deleteUserSuccess(result));
+        toast.success("Account Deleted");
       } else {
-        dispatch(deleteUserFailure(result.msg));
+        dispatch(deleteUserFailure(result.message));
+        toast.error(result.message);
       }
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      dispatch(deleteUserFailure("Error failed to fetch API request"));
+      dispatch(deleteUserFailure(error.message));
+      toast.error(error.message);
     }
   };
 
@@ -131,7 +141,7 @@ function Profile() {
       formData.append("newpassword", data.newpassword);
 
       const response = await fetch(
-        `/api/profile/update-password/${currentUser._id}`,
+        `${import.meta.env.VITE_FRONTEND_URL}/profile/update-password/${currentUser._id}`,
         {
           method: "PATCH",
           body: formData,
@@ -142,139 +152,146 @@ function Profile() {
       const result = await response.json();
 
       if (response.ok) {
-        toast.success(result.msg);
+        toast.success(result.message);
       } else {
-        toast.error(result.msg);
+        toast.error(result.message);
       }
       setLoading(false);
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
       setLoading(false);
-      toast.error("Error failed to fetch API request");
+      toast.error(error.message);
     }
   };
 
-  return !currentUser ? (
-    navigate("/login")
-  ) : (
+  return (
     <>
-      <div className="mr-auto ml-2">
-        <button
-          onClick = {() => navigate(-1)}
-          className="text-2xl font-medium text-slate-500 hover:text-blue-600"
-        >
-          Back
-        </button>
-      </div>
+      {loading ? (
+        <Loader />
+      ) : !currentUser ? (
+        navigate("/login")
+      ) : (
+        <>
+          <div className="mr-auto ml-2">
+            <button
+              onClick={() => navigate(-1)}
+              className="text-2xl font-medium text-slate-500 hover:text-blue-600"
+            >
+              Back
+            </button>
+          </div>
 
-      <h1 className="font-bold text-3xl mb-2">Profile</h1>
+          <h1 className="font-bold text-3xl mb-2">Profile</h1>
 
-      <form
-        encType="multipart/form-data"
-        onSubmit={handleSubmit(handleUpdateProfile)}
-        className="w-full max-w-md gap-1 p-6 flex flex-col"
-      >
-        <label htmlFor="avator" className="flex justify-center">
-          <img
-            src={avatorURL}
-            alt="Avator"
-            className="w-20 h-20 object-cover rounded-full cursor-pointer"
-          />
-        </label>
-        <input
-          hidden
-          id="avator"
-          type="file"
-          accept="image/*"
-          {...register("avator", {
-            onChange: (e) => {
-              const file = e.target.files?.[0];
-              if (file) {
-                if (avatorURL.startsWith("blob:"))
-                  URL.revokeObjectURL(avatorURL);
-              }
-              setAvatorURL(URL.createObjectURL(file));
-              toast.success("Image Uploaded Successfully");
-            },
-          })}
-        />
-        <label className="font-bold text-gray-600">
-          Full Name: {currentUser.fullName}
-        </label>
-        <input
-          className="border-none bg-amber-50 p-3 rounded-lg w-full"
-          type="text"
-          {...register("fullName")}
-          placeholder="Update your full name"
-        />
-        <label className="font-bold mt-3 text-gray-600">
-          Email: {currentUser.email}
-        </label>
-        <input
-          className="border-none bg-amber-50 p-3 rounded-lg w-full"
-          type="text"
-          {...register("email", {
-            pattern: {
-              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-              message: "Please provide a valid Email",
-            },
-          })}
-          placeholder="Update your email"
-        />
-        {errors?.email && (
-          <p className="text-sm text-center text-red-600">
-            {errors.email.message}
-          </p>
-        )}
-        <button
-          disabled={loading}
-          type="submit"
-          className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95 mt-3"
-        >
-          {loading ? "Loading..." : "Update Account"}
-        </button>
-      </form>
+          <form
+            encType="multipart/form-data"
+            onSubmit={handleSubmit(handleUpdateProfile)}
+            className="w-full max-w-md gap-1 p-6 flex flex-col"
+          >
+            <label htmlFor="avator" className="flex justify-center">
+              <img
+                src={avatorURL}
+                alt="Avator"
+                className="w-20 h-20 object-cover rounded-full cursor-pointer"
+              />
+            </label>
+            <input
+              hidden
+              id="avator"
+              type="file"
+              accept="image/*"
+              {...register("avator", {
+                onChange: (e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    if (avatorURL.startsWith("blob:"))
+                      URL.revokeObjectURL(avatorURL);
+                  }
+                  setAvatorURL(URL.createObjectURL(file));
+                  toast.success("Image Uploaded Successfully");
+                },
+              })}
+            />
+            <label className="font-bold text-gray-600">
+              Full Name: {currentUser.fullName}
+            </label>
+            <input
+              className="border-none bg-amber-50 p-3 rounded-lg w-full"
+              type="text"
+              {...register("fullName")}
+              placeholder="Update your full name"
+            />
+            <label className="font-bold mt-3 text-gray-600">
+              Email: {currentUser.email}
+            </label>
+            <input
+              className="border-none bg-amber-50 p-3 rounded-lg w-full"
+              type="text"
+              {...register("email", {
+                pattern: {
+                  value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                  message: "Please provide a valid Email",
+                },
+              })}
+              placeholder="Update your email"
+            />
+            {errors?.email && (
+              <p className="text-sm text-center text-red-600">
+                {errors.email.message}
+              </p>
+            )}
+            <button
+              disabled={Loading}
+              type="submit"
+              className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95 mt-3"
+            >
+              {Loading ? "Loading..." : "Update Account"}
+            </button>
+          </form>
 
-      <form
-        encType="multipart/form-data"
-        onSubmit={handleSubmit(handleUpdatePassword)}
-        className="max-w-md w-full gap-1 p-6 flex flex-col mt-5"
-      >
-        <label className="font-bold text-gray-600">Current Password</label>
-        <input
-          className="border-none bg-amber-50 p-3 rounded-lg w-full5"
-          type="password"
-          {...register("password")}
-          placeholder="Enter your current password"
-        />
-        <label className="font-bold text-gray-600 mt-3">New Password</label>
-        <input
-          className="border-none bg-amber-50 p-3 rounded-lg w-full"
-          type="password"
-          {...register("newpassword")}
-          placeholder="Enter your new password"
-        />
+          <form
+            encType="multipart/form-data"
+            onSubmit={handleSubmit(handleUpdatePassword)}
+            className="max-w-md w-full gap-1 p-6 flex flex-col mt-5"
+          >
+            <label className="font-bold text-gray-600">Current Password</label>
+            <input
+              className="border-none bg-amber-50 p-3 rounded-lg w-full5"
+              type="password"
+              {...register("password")}
+              placeholder="Enter your current password"
+            />
+            <label className="font-bold text-gray-600 mt-3">New Password</label>
+            <input
+              className="border-none bg-amber-50 p-3 rounded-lg w-full"
+              type="password"
+              {...register("newpassword")}
+              placeholder="Enter your new password"
+            />
 
-        <button
-          disabled={loading}
-          type="submit"
-          className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95 mt-3"
-        >
-          {Loading ? "Loading..." : "Update Password"}
-        </button>
-      </form>
+            <button
+              disabled={Loading}
+              type="submit"
+              className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95 mt-3"
+            >
+              {Loading ? "Loading..." : "Update Password"}
+            </button>
+          </form>
 
-      <div className="text-2xl mt-5 text-red-600 font-bold">Delete Account</div>
-      <div className="max-w-md w-full gap-1 p-6 flex flex-col mb-5">
-        <button
-          disabled={loading}
-          onClick={handleAccountDelete}
-          type="submit"
-          className="bg-red-600 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95"
-        >
-          {loading ? "Loading..." : "Delete Account"}
-        </button>
-      </div>
+          <div className="text-2xl mt-5 text-red-600 font-bold">
+            Delete Account
+          </div>
+          <div className="max-w-md w-full gap-1 p-6 flex flex-col mb-5">
+            <button
+              disabled={Loading}
+              onClick={handleAccountDelete}
+              type="submit"
+              className="bg-red-600 disabled:opacity-80 text-white font-bold p-3 rounded-lg hover:opacity-95"
+            >
+              {Loading ? "Loading..." : "Delete Account"}
+            </button>
+          </div>
+        </>
+      )}
     </>
   );
 }
