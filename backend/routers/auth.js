@@ -24,6 +24,9 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({ storage: storage });
 
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
 const handleUserLogin = require("../controllers/login.js");
 const {
   handleUserSignUp,
@@ -42,25 +45,28 @@ router.get(
   "/verify-auth",
   checkForAuthenticationCookie("token"),
   (req, res) => {
-    return res.status(200).json({ msg: "Success" });
+    return res.status(200).json({ message: "Success" });
   },
 );
 
-router.get("/logout", (req, res) => {
-  try {
-    res.clearCookie("token", {
-      path: "/",
-      httpOnly: true,
-      sameSite: "strict",
-      secure: process.env.NODE_ENV === "production",
-    });
+router.get(
+  "/logout",
+  catchAsyncErrors(async (req, res, next) => {
+    try {
+      res.clearCookie("token", {
+        path: "/",
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production",
+      });
 
-    return res.status(200).json({ msg: "Logout Success" });
-  } catch (error) {
-    console.error(error);
-    return res.status(500).json({ msg: "Server Error During Logout" });
-  }
-});
+      return res.status(200).json({ message: "Logout Success" });
+    } catch (error) {
+      console.error(error);
+      return next(new ErrorHandler(error.message, error.statusCode || 500));
+    }
+  }),
+);
 
 const handleUserDelete = require("../controllers/delete");
 router.delete("/delete/:id", handleUserDelete);

@@ -1,6 +1,9 @@
 const Property = require("../models/property");
 
-const handleCreateProperty = async (req, res) => {
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
+const handleCreateProperty = catchAsyncErrors(async (req, res, next) => {
   try {
     const {
       type,
@@ -53,7 +56,9 @@ const handleCreateProperty = async (req, res) => {
     if (phone !== "null") {
       const phoneDuplicate = await Property.findOne({ phone: phone });
       if (phoneDuplicate)
-        return res.status(400).json({ msg: "This Phone is already in use" });
+        return res
+          .status(400)
+          .json({ message: "This Phone is already in use" });
 
       propertyData.phone = phone;
     }
@@ -63,13 +68,11 @@ const handleCreateProperty = async (req, res) => {
       createdBy,
     });
 
-    return res.status(201).json({ msg: "Property Advertisement Created" });
+    return res.status(201).json({ message: "Property Advertisement Created" });
   } catch (error) {
     console.error("Error Property Creation ", error);
-    return res
-      .status(500)
-      .json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = handleCreateProperty;

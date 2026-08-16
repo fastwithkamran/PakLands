@@ -1,13 +1,16 @@
 const User = require("../models/user");
 require("dotenv").config();
 
-const handleUserLogin = async (req, res) => {
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
+const handleUserLogin = catchAsyncErrors(async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
     if (!user)
-      return res.status(400).json({ msg: "Incorrect Password or Email" });
+      return res.status(400).json({ message: "Incorrect Password or Email" });
 
     const token = await User.matchPasswordandGenerateToken(email, password);
 
@@ -26,11 +29,11 @@ const handleUserLogin = async (req, res) => {
       .json({ _id, fullName, email, avator });
   } catch (error) {
     if (error.message === "Incorrect Password or Email")
-      return res.status(400).json({ msg: "Incorrect Password or Email" });
+      return res.status(400).json({ message: "Incorrect Password or Email" });
 
     console.error("Error in Login Page ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = handleUserLogin;

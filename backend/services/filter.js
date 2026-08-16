@@ -1,6 +1,8 @@
 const Property = require("../models/property");
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
 
-const handleAllProperties = async (req, res) => {
+const handleAllProperties = catchAsyncErrors(async (req, res, next) => {
   try {
     const limit = parseInt(req.query.limit) || 9;
     const start = parseInt(req.query.startIndex) || 0;
@@ -88,8 +90,8 @@ const handleAllProperties = async (req, res) => {
     return res.status(200).json(result);
   } catch (error) {
     console.error("Error Filtering ", error);
-    return res.status(500).json({ msg: "Server could not sent data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = handleAllProperties;

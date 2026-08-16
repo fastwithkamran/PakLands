@@ -1,6 +1,9 @@
 const Property = require("../models/property");
 
-const handleUserProperties = async (req, res) => {
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
+const handleUserProperties = catchAsyncErrors(async (req, res, next) => {
   try {
     const id = req.params.id;
 
@@ -18,30 +21,29 @@ const handleUserProperties = async (req, res) => {
         propertyImages: { $slice: 1 },
       })
       .lean();
-
     return res.status(200).json(result);
   } catch (error) {
     console.error("Cannot Find User Properties ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
-const handleDeletePropety = async (req, res) => {
+const handleDeletePropety = catchAsyncErrors(async (req, res, next) => {
   try {
     const result = await Property.findByIdAndDelete(req.params.id);
 
     if (result) {
-      return res.status(200).json({ msg: "Property Deleted Successfully" });
+      return res.status(200).json({ message: "Property Deleted Successfully" });
     } else {
-      return res.status(404).json({ msg: "Property could not found" });
+      return res.status(404).json({ message: "Property could not found" });
     }
   } catch (error) {
     console.error("Error Deleting Property", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
-const handlePropertyPage = async (req, res) => {
+const handlePropertyPage = catchAsyncErrors(async (req, res, next) => {
   try {
     const result = await Property.findById(req.params.id)
       .select({
@@ -68,14 +70,16 @@ const handlePropertyPage = async (req, res) => {
       .lean();
 
     if (!result)
-      return res.status(400).json({ msg: "Cannot Find Property Information" });
+      return res
+        .status(400)
+        .json({ message: "Cannot Find Property Information" });
 
     return res.status(200).json(result);
   } catch (error) {
-    console.error("Error", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    console.error("Error Finding Listing", error);
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = {
   handleUserProperties,

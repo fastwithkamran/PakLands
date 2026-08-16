@@ -1,7 +1,10 @@
 const User = require("../models/user");
 const { createHmac, randomBytes } = require("crypto");
 
-const handleUpdateProfile = async (req, res) => {
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
+const handleUpdateProfile = catchAsyncErrors(async (req, res, next) => {
   try {
     const id = req.params.id;
 
@@ -12,7 +15,7 @@ const handleUpdateProfile = async (req, res) => {
     if (email) {
       const emailDuplicate = await User.findOne({ email });
       if (emailDuplicate)
-        return res.status(400).json({ msg: "This Email is already in use" });
+        return next(new ErrorHandler("This Email is already in use!", 400));
     }
 
     const updateData = { fullName, email };
@@ -24,37 +27,35 @@ const handleUpdateProfile = async (req, res) => {
       runValidators: true,
     });
 
-    if (!user) return res.status(400).json({ msg: "User not found" });
+    if (!user) return next(new ErrorHandler("User not exits", 400));
 
     const userData = user.toObject();
 
-    return res
-      .status(200)
-      .json({
-        _id: userData._id,
-        fullName: userData.fullName,
-        email: userData.email,
-        avator: userData.avator,
-      });
+    return res.status(200).json({
+      _id: userData._id,
+      fullName: userData.fullName,
+      email: userData.email,
+      avator: userData.avator,
+    });
   } catch (error) {
     if (error.name === "ValidationError") {
       const field = Object.keys(error.errors)[0];
-      return res.status(400).json({ msg: error.errors[field].message });
+      return res.status(400).json({ message: error.errors[field].message });
     }
 
     console.error("Error Updating Profile ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
-const handleUpdatePassword = async (req, res) => {
+const handleUpdatePassword = catchAsyncErrors(async (req, res, next) => {
   try {
     const id = req.params.userId;
     const { currentpassword, newpassword } = req.body;
 
     const user = await User.findById(id);
 
-    if (!user) return res.status(400).json({ msg: "User not found" });
+    if (!user) return res.status(400).json({ message: "User not found" });
 
     const salt = user.salt;
     const hashedpassword = user.password;
@@ -64,7 +65,7 @@ const handleUpdatePassword = async (req, res) => {
       .digest("hex");
 
     if (hashedpassword != userProvidedHash)
-      return res.status(400).json({ msg: "Incorrect Current Password" });
+      return res.status(400).json({ message: "Incorrect Current Password" });
 
     const newHashedPassword = createHmac("sha256", salt)
       .update(newpassword)
@@ -80,13 +81,13 @@ const handleUpdatePassword = async (req, res) => {
     );
 
     if (!userPasswordUpdate)
-      return res.status(400).json({ msg: "Password could not be updated" });
+      return res.status(400).json({ message: "Password could not be updated" });
 
-    return res.status(200).json({ msg: "Password Updated" });
+    return res.status(200).json({ message: "Password Updated" });
   } catch (error) {
     console.error("Error Updating Password ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = { handleUpdateProfile, handleUpdatePassword };

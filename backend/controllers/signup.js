@@ -2,13 +2,16 @@ const User = require("../models/user");
 const { createTokenForUser } = require("../services/auth");
 require("dotenv").config();
 
-const handleUserSignUp = async (req, res) => {
+const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
+const ErrorHandler = require("../utils/ErrorHandler.js");
+
+const handleUserSignUp = catchAsyncErrors(async (req, res, next) => {
   try {
     const { fullName, email, password, phone } = req.body;
 
     const emailDuplicate = await User.findOne({ email });
     if (emailDuplicate)
-      return res.status(400).json({ msg: "This Email is already in use" });
+      return res.status(400).json({ message: "This Email is already in use" });
 
     const avatorUrl = req.file
       ? req.file.secure_url
@@ -38,21 +41,21 @@ const handleUserSignUp = async (req, res) => {
       .json({ _id, fullName, email, avator });
   } catch (error) {
     if (error.message === "Incorrect Password or Email")
-      return res.status(400).json({ msg: "Incorrect Password or Email" });
+      return res.status(400).json({ message: "Incorrect Password or Email" });
 
     if (error.name === "ValidationError") {
       const field = Object.keys(error.errors)[0];
-      return res.status(400).json({ msg: error.errors[field].message });
+      return res.status(400).json({ message: error.errors[field].message });
     }
 
     console.error("Error in SignUp ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
-const handleGoogleAuth = async (req, res, next) => {
+const handleGoogleAuth = catchAsyncErrors(async (req, res, next) => {
   try {
-    const { fullName , email, avator } = req.body;
+    const { fullName, email, avator } = req.body;
 
     let user = await User.findOne({ email });
     if (!user) {
@@ -81,12 +84,12 @@ const handleGoogleAuth = async (req, res, next) => {
   } catch (error) {
     if (error.name === "ValidationError") {
       const field = Object.keys(error.errors)[0];
-      return res.status(400).json({ msg: error.errors[field].message });
+      return res.status(400).json({ message: error.errors[field].message });
     }
 
     console.error("Error in Google SignUp ", error);
-    return res.status(500).json({ msg: "Server failed to send data" });
+    return next(new ErrorHandler(error.message, error.statusCode || 500));
   }
-};
+});
 
 module.exports = { handleUserSignUp, handleGoogleAuth };
