@@ -112,8 +112,11 @@ function Profile() {
 
       if (response.ok) {
         navigate("/");
-        dispatch(deleteUserSuccess(result));
-        toast.success("Account Deleted");
+
+        setTimeout(() => {
+          dispatch(deleteUserSuccess(result));
+          toast.success("Account Deleted");
+        }, 100);
       } else {
         dispatch(deleteUserFailure(result.message));
       }
