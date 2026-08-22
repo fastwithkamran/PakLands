@@ -3,6 +3,7 @@ const { createHmac, randomBytes } = require("crypto");
 
 const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
 const ErrorHandler = require("../utils/ErrorHandler.js");
+const { uploadToCloudinary, deleteFromCloudinary } = require("../multer");
 
 const handleUpdateProfile = catchAsyncErrors(async (req, res, next) => {
   try {
@@ -10,7 +11,9 @@ const handleUpdateProfile = catchAsyncErrors(async (req, res, next) => {
 
     let { fullName, email } = req.body;
 
-    let avator = req.file ? req.file.secure_url : undefined;
+    const userExist = await User.findById(id);
+
+    if (!userExist) return next(new ErrorHandler("User doesnt exists!", 400));
 
     if (email) {
       const emailDuplicate = await User.findOne({ email });
@@ -20,7 +23,23 @@ const handleUpdateProfile = catchAsyncErrors(async (req, res, next) => {
 
     const updateData = { fullName, email };
 
-    if (avator) updateData.avator = avator;
+    if (req.file) {
+      if (userExist.avator.public_id) {
+        await deleteFromCloudinary(userExist.avator.public_id);
+      }
+
+      const uploadImage = await uploadToCloudinary(
+        req.file.buffer,
+        req.file.originalname,
+      );
+
+      const avatorData = {
+        public_id: uploadImage.public_id,
+        url: uploadImage.url,
+      };
+
+      updateData.avator = avatorData;
+    }
 
     const user = await User.findByIdAndUpdate(id, updateData, {
       returnDocument: "after",

@@ -26,7 +26,13 @@ const userSchema = new Schema(
       type: String,
     },
     avator: {
-      type: String,
+      public_id: {
+        type: String,
+      },
+      url: {
+        type: String,
+        required: true,
+      },
     },
   },
   { timestamps: true },
