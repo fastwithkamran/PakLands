@@ -276,7 +276,7 @@ function Search() {
                   placeholder="Search..."
                   id="searchTerm"
                   className="border rounded-lg p-3 w-full"
-                  value={sidebarData.searchTerm}
+                  value={sidebarData.searchTerm ? sidebarData.searchTerm : ""}
                   onChange={handleChange}
                 />
               </div>
