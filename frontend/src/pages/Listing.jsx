@@ -145,7 +145,7 @@ function Listing() {
 
             <div className="bg-white border-2 rounded-md sm:ml-auto p-6 text-center w-fit">
               <img
-                src={listing?.createdBy.avator.url}
+                src={listing?.createdBy?.avator?.url}
                 alt="Profile Image"
                 className="h-30 w-30 mx-auto object-cover"
               />
