@@ -55,7 +55,7 @@ const handleAllProperties = catchAsyncErrors(async (req, res, next) => {
       filter.area = area;
     } else if (city) {
       filter.city = city;
-    } else if (province) {
+    } else if (province !== "undefined") {
       filter.province = province;
     }
 

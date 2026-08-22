@@ -143,7 +143,9 @@ function Search() {
       e.target.id === "Commercial (offices, shops)" ||
       e.target.id === "Land/Plots"
     ) {
-      setSideBarData({ ...sidebarData, type: e.target.id });
+      if (e.target.id === sidebarData.type)
+        setSideBarData({ ...sidebarData, type: "all" });
+      else setSideBarData({ ...sidebarData, type: e.target.id });
     }
 
     if (
@@ -446,12 +448,14 @@ function Search() {
           </div>
 
           <div className="flex flex-col col-span-1 lg:col-span-2">
-            <h3 className="font-medium text-2xl">Listing Results: </h3>
+            <h3 className="font-medium text-2xl ml-3 md:ml-0">
+              Listing Results:{" "}
+            </h3>
             <hr className="mt-1 text-slate-300 border-2" />
 
             {!listings || listings.length === 0 ? (
-              <div className="font-bold md:text-2xl mx-auto my-auto whitespace-nowrap">
-                There are no properties at this time
+              <div className="font-bold md:text-2xl mx-auto h-50 md:h-screen flex items-center whitespace-nowrap">
+                <p>There are no properties at this time</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 mt-3 w-full">
