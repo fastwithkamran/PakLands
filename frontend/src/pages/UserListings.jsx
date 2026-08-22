@@ -120,7 +120,7 @@ function UserListings() {
                   className="border border-gray-300 rounded-lg p-2 shadow-md"
                 >
                   <img
-                    src={property.propertyImages}
+                    src={property.propertyImages[0].url}
                     alt="Image"
                     className="w-100 h-50 object-cover rounded-md "
                   />

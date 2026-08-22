@@ -147,50 +147,55 @@ function CreateListing() {
       const formData = new FormData();
 
       if (!data.title) {
-        toast.error("title is undefined");
+        toast.error("Enter Your Advertisement Title");
         return;
       }
 
-      if (!descriptionList || descriptionList.length === 0) {
-        toast.error("features are undefined");
+      if (!descriptionList || descriptionList.length < 3) {
+        toast.error("Describe atleast 3 features of your Property!");
         return;
       }
 
       if (!data.country) {
-        toast.error("country is undefined");
+        toast.error("Choose Your Country");
         return;
       }
 
       if (!data.province) {
-        toast.error("province is undefined");
+        toast.error("Choose Your Province");
+        return;
+      }
+
+      if (!data.city) {
+        toast.error("Choose Your City");
         return;
       }
 
       if (!data.area) {
-        toast.error("area is undefined");
+        toast.error("Choose Your Area");
         return;
       }
 
       if (!data.street) {
-        toast.error("street is undefined");
+        toast.error("Enter Your Street Address");
         return;
       }
 
       if (!data.price) {
-        toast.error("price is undefined");
+        toast.error("Enter Your Property Price");
         return;
       }
 
       if (!data.bathrooms) {
-        toast.error("number of bathrooms?");
+        toast.error("Enter Number of Bathrooms in Your Property?");
       }
 
       if (!data.bedrooms) {
-        toast.error("number of bedrooms?");
+        toast.error("Enter Number of Bedrooms in Your Property?");
       }
 
       if (!sell && !rent) {
-        toast.error("is property for sell or rent?");
+        toast.error("Is the Property Advertising for Sell Or Rent?");
         return;
       }
 
@@ -199,7 +204,7 @@ function CreateListing() {
       }
 
       if (data.propertyImages.length > 5) {
-        toast.error("You can only upload 5 images");
+        toast.error("You can only upload atmost 5 images");
         return;
       }
 
