@@ -67,7 +67,9 @@ function Navbar() {
       <header className="bg-slate-200 shadow-md">
         <div className="flex justify-between items-center mx-auto p-3 max-w-6xl">
           <h1 className="md:w-50 w-25">
-            <img src="/logo.png" alt="Logo" />
+            <Link to="/">
+              <img src="/logo.png" alt="Logo" />
+            </Link>
           </h1>
           <form className="bg-slate-100 p-3 rounded-lg flex items-center">
             <input
@@ -106,7 +108,7 @@ function Navbar() {
                   ></img>
                 </button>
                 {open && (
-                  <ul className="absolute bg-slate-600 text-white font-medium text-sm text-center rounded-md py-2 px-6 cursor-pointer opacity-80 mt-1 top-full right-0 w-44">
+                  <ul className="absolute bg-slate-600 text-white font-medium text-sm text-center rounded-md py-2 px-6 cursor-pointer opacity-80 mt-1 top-full right-0 w-44 z-50">
                     <li onClick={() => setOpen(!open)}>
                       <Link
                         className="hover:bg-red-800 hover:font-bold hover:px-1 rounded-md"

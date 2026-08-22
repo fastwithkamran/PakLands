@@ -231,11 +231,11 @@ function Search() {
         setShowMore(false);
         toast.error(result.message);
       }
-      setLoading(false);
     } catch (error) {
-      setLoading(false);
       setShowMore(false);
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -439,7 +439,7 @@ function Search() {
                     className="border border-gray-300 rounded-lg p-2 shadow-md w-fit"
                   >
                     <img
-                      src={listing.propertyImages}
+                      src={listing.propertyImages[0].url}
                       alt="Image"
                       className="w-100 h-50 object-cover rounded-md "
                     />
