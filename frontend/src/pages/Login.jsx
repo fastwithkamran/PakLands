@@ -49,7 +49,6 @@ function Login() {
       );
 
       const result = await response.json();
-
       if (response.ok) {
         navigate("/");
         dispatch(loginSuccess(result));
@@ -58,11 +57,9 @@ function Login() {
         reset();
       } else {
         dispatch(loginFailure(result.message));
-        toast.error(result.message);
       }
     } catch (error) {
       dispatch(loginFailure(error.message));
-      toast.error(error.message);
     }
   };
 
@@ -76,7 +73,6 @@ function Login() {
         onSubmit={handleSubmit(onSubmit)}
       >
         <input
-          type="text"
           className="border-none bg-amber-50 p-3 rounded-lg"
           type="email"
           {...register("email", {
@@ -93,7 +89,6 @@ function Login() {
           </p>
         )}
         <input
-          type="text"
           className="border-none bg-amber-50 p-3 rounded-lg"
           type="password"
           {...register("password")}

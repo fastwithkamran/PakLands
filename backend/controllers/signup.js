@@ -4,28 +4,42 @@ require("dotenv").config();
 
 const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
 const ErrorHandler = require("../utils/ErrorHandler.js");
+const { uploadToCloudinary } = require("../multer");
 
 const handleUserSignUp = catchAsyncErrors(async (req, res, next) => {
   try {
-    const { fullName, email, password, phone } = req.body;
+    const { fullName, email, password } = req.body;
 
     const emailDuplicate = await User.findOne({ email });
     if (emailDuplicate)
       return res.status(400).json({ message: "This Email is already in use" });
 
+    let data = { fullName, email, password };
+
+    const uploadAvator = async () => {
+      const uploadImage = await uploadToCloudinary(
+        req.file.buffer,
+        req.file.originalname,
+      );
+
+      const avator = {
+        public_id: uploadImage.public_id,
+        url: uploadImage.url,
+      };
+
+      return avator;
+    };
+
     const avatorUrl = req.file
-      ? req.file.secure_url
-      : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNupSKjnCIs8Z8mbmI3Nm1Huhj_wEEm-BQo522KiZjAg&s=10";
+      ? await uploadAvator()
+      : {
+          url: "https://res.cloudinary.com/hodumcas/image/upload/v1787381913/avator_bk5xnx.jpg",
+        };
 
-    const user = await User.create({
-      fullName,
-      email,
-      password,
-      avator: avatorUrl,
-    });
+    data.avator = avatorUrl;
 
-    const userData = user.toObject();
-    const { _id, avator } = userData;
+    const user = await User.create(data);
+    const { _id, avator } = user;
 
     const token = createTokenForUser(user);
 
@@ -58,18 +72,22 @@ const handleGoogleAuth = catchAsyncErrors(async (req, res, next) => {
     const { fullName, email, avator } = req.body;
 
     let user = await User.findOne({ email });
+    // check if user already exists and want to login
     if (!user) {
+      avatorData = {
+        url: req.body.avator,
+      };
+
       user = await User.create({
         fullName,
         email,
-        avator,
+        avator: avatorData,
       });
     }
 
-    const userData = user.toObject();
-    const { _id } = userData;
+    const { _id } = user;
 
-    const token = createTokenForUser(user);
+    const token = await createTokenForUser(user);
 
     return res
       .status(201)

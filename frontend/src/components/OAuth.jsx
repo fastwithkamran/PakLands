@@ -2,7 +2,7 @@ import { GoogleAuthProvider, getAuth, signInWithPopup } from "firebase/auth";
 import { toast } from "react-hot-toast";
 import { app } from "../firebase.js";
 import { useDispatch } from "react-redux";
-import { loginSuccess } from "../redux/user/userSlice.js";
+import { loginSuccess, loginFailure } from "../redux/user/userSlice.js";
 import { useNavigate } from "react-router";
 
 function OAuth() {
@@ -16,23 +16,27 @@ function OAuth() {
 
       const result = await signInWithPopup(auth, provider);
 
-      const response = await fetch("/api/user/google", {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_FRONTEND_URL}/user/google`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            fullName: result.user.displayName,
+            email: result.user.email,
+            avator: result.user.photoURL,
+          }),
         },
-        body: JSON.stringify({
-          fullName: result.user.displayName,
-          email: result.user.email,
-          avator: result.user.photoURL,
-        }),
-      });
+      );
       const data = await response.json();
       dispatch(loginSuccess(data));
       navigate("/");
+      toast.success("Welcome to PAKLANDS!");
     } catch (error) {
-      if (import.meta.env.VITE_ERROR === "development") console.error(error);
-      toast.error("Error failed to fetch API request");
+      dispatch(loginFailure(error.message));
     }
   };
   return (

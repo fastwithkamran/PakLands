@@ -12,13 +12,18 @@ const handleUserLogin = catchAsyncErrors(async (req, res, next) => {
     if (!user)
       return res.status(400).json({ message: "Incorrect Password or Email" });
 
+    if (!user.password) {
+      return res
+        .status(400)
+        .json({ message: "Incorrect Login Method Requested" });
+    }
+
     const token = await User.matchPasswordandGenerateToken(email, password);
 
-    const userData = user.toObject();
-    const { _id, fullName, avator } = userData;
+    const { _id, fullName, avator } = user;
 
     return res
-      .status(201)
+      .status(200)
       .cookie("token", token, {
         path: "/",
         httpOnly: true,

@@ -59,6 +59,7 @@ function Signup() {
         {
           method: "POST",
           body: formData,
+          credentials: "include",
         },
       );
 
@@ -71,11 +72,9 @@ function Signup() {
         reset();
       } else {
         dispatch(loginFailure(result.message));
-        toast.error(result.message);
       }
     } catch (error) {
       dispatch(loginFailure(error.message));
-      toast.error(error.message);
     }
   };
 
@@ -115,12 +114,10 @@ function Signup() {
         <input
           type="text"
           className="border-none bg-amber-50 p-3 rounded-lg"
-          type="text"
           {...register("fullName")}
           placeholder="Full Name"
         />
         <input
-          type="text"
           className="border-none bg-amber-50 p-3 rounded-lg"
           type="email"
           {...register("email", {
@@ -137,7 +134,6 @@ function Signup() {
           </p>
         )}
         <input
-          type="text"
           className="border-none bg-amber-50 p-3 rounded-lg"
           type="password"
           {...register("password")}
