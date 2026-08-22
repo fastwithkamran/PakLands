@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { toast } from "react-hot-toast";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { FaLocationDot } from "react-icons/fa6";
 import { FaBed, FaBath, FaCouch } from "react-icons/fa";
 import Loader from "../components/Loader";
+import Select from "react-select";
 
 function Search() {
   const [loading, setLoading] = useState(false);
@@ -12,7 +13,7 @@ function Search() {
   const [showMore, setShowMore] = useState(false);
   const navigate = useNavigate();
 
-  const { register, watch, setValue } = useForm();
+  const { setValue, control, watch } = useForm();
   const [provinces, setProvinces] = useState([]);
   const [cities, setCities] = useState([]);
   const [areas, setAreas] = useState([]);
@@ -226,7 +227,7 @@ function Search() {
         if (result.length < 9) {
           setShowMore(false);
         } else setShowMore(true);
-        setListings(...listings, ...result);
+        setListings([...listings, ...result]);
       } else {
         setShowMore(false);
         toast.error(result.message);
@@ -367,47 +368,68 @@ function Search() {
                   <label className="font-bold text-gray-600">
                     Select Province
                   </label>
-                  <select
-                    {...register("province")}
-                    className="border-none bg-amber-50 p-1 w-full font-medium rounded-lg"
-                  >
-                    <option value="">Select Province</option>
-                    {provinces.map((province) => (
-                      <option key={province} value={province}>
-                        {province}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    name="province"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        maxMenuHeight={200}
+                        options={provinces.map((p) => ({ value: p, label: p }))}
+                        value={
+                          field.value
+                            ? { value: field.value, label: field.value }
+                            : null
+                        }
+                        onChange={(selected) =>
+                          field.onChange(selected?.value ?? "")
+                        }
+                      />
+                    )}
+                  />
                 </div>
 
                 <div>
                   <label className="font-bold text-gray-600">Select City</label>
-                  <select
-                    {...register("city")}
-                    className="border-none bg-amber-50 p-1 w-full font-medium rounded-lg"
-                  >
-                    <option value="">Select City</option>
-                    {cities.map((city) => (
-                      <option key={city} value={city}>
-                        {city}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    name="city"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        maxMenuHeight={200}
+                        options={cities.map((c) => ({ value: c, label: c }))}
+                        value={
+                          field.value
+                            ? { value: field.value, label: field.value }
+                            : null
+                        }
+                        onChange={(selected) =>
+                          field.onChange(selected?.value ?? "")
+                        }
+                      />
+                    )}
+                  />
                 </div>
 
                 <div>
                   <label className="font-bold text-gray-600">Select Area</label>
-                  <select
-                    {...register("area")}
-                    className="border-none bg-amber-50 p-1 w-full font-medium rounded-lg"
-                  >
-                    <option value="">Select Area</option>
-                    {areas.map((area) => (
-                      <option key={area} value={area}>
-                        {area}
-                      </option>
-                    ))}
-                  </select>
+                  <Controller
+                    name="area"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        maxMenuHeight={200}
+                        options={areas.map((a) => ({ value: a, label: a }))}
+                        value={
+                          field.value
+                            ? { value: field.value, label: field.value }
+                            : null
+                        }
+                        onChange={(selected) =>
+                          field.onChange(selected?.value ?? "")
+                        }
+                      />
+                    )}
+                  />
                 </div>
               </div>
 
