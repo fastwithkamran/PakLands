@@ -1,5 +1,5 @@
 import { FaSearch } from "react-icons/fa";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-hot-toast";
 import { useEffect, useState } from "react";
@@ -14,7 +14,11 @@ function Navbar() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(
+    searchParams.get("searchTerm") || "",
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -25,17 +29,18 @@ function Navbar() {
   };
 
   useEffect(() => {
-    const urlParams = new URLSearchParams(location.search);
-    const searchTermfromURL = urlParams.get("searchTerm");
+    const searchTermfromURL = searchParams.get("searchTerm");
 
     const SetSearch = () => {
       if (searchTermfromURL) {
         setSearchTerm(searchTermfromURL);
+      } else {
+        setSearchTerm("");
       }
     };
 
     SetSearch();
-  }, [location.search]);
+  }, [searchParams]);
 
   const handleLogOut = async () => {
     try {
@@ -80,7 +85,7 @@ function Navbar() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <button onClick={handleSubmit}>
-              <FaSearch className="text-slate-600" />
+              <FaSearch className="text-slate-600 cursor-pointer" />
             </button>
           </form>
           <ul className="flex gap-4 items-center">

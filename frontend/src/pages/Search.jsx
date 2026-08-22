@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate, Link, useSearchParams } from "react-router";
 import { toast } from "react-hot-toast";
 import { Controller, useForm } from "react-hook-form";
 import { FaLocationDot } from "react-icons/fa6";
@@ -22,8 +22,11 @@ function Search() {
   const selectedCity = watch("city");
   const selectedArea = watch("area");
 
+  const [searchParams] = useSearchParams();
+  const searchTerm = searchParams.get("searchTerm") || "";
+
   const [sidebarData, setSideBarData] = useState({
-    searchTerm: "",
+    searchTerm: searchParams.get("searchTerm") || "",
     type: "all",
     rent: false,
     sell: false,
@@ -33,11 +36,16 @@ function Search() {
     order: "desc",
   });
 
+  // get properties through search query from search box in navbar
   useEffect(() => {
     const fetchData = async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      urlParams.set("searchTerm", searchTerm);
+      const searchQuery = urlParams.toString();
+
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_FRONTEND_URL}/property/allProperties`,
+          `${import.meta.env.VITE_FRONTEND_URL}/property/allProperties?${searchQuery}`,
         );
         setLoading(true);
         setShowMore(false);
@@ -59,7 +67,18 @@ function Search() {
       }
     };
     fetchData();
-  }, []);
+  }, [searchTerm]);
+
+  // update the sidebardata searchTerm, with reference to the query in searchbox in navbar
+  useEffect(() => {
+    const searchTermfromURL = searchParams.get("searchTerm");
+
+    const SetSearch = () => {
+      setSideBarData({ ...sidebarData, searchTerm: searchTermfromURL });
+    };
+
+    SetSearch();
+  }, [searchParams]);
 
   // to get provinces for filter
   useEffect(() => {
@@ -439,7 +458,7 @@ function Search() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 w-full rounded-lg hover:opacity-95"
+                  className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 w-full rounded-lg hover:opacity-95 cursor-pointer"
                 >
                   {loading ? "Loading..." : "SEARCH"}
                 </button>
