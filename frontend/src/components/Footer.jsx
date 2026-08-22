@@ -3,8 +3,8 @@ import { Link } from "react-router";
 function Footer() {
   return (
     <>
-      <div className="bg-black w-full">
-        <div className="grid md:grid-cols-4 grid-cols-1 bg-slate-200 md:p-3 p-1 gap-4">
+      <div className="bg-black w-full mt-10">
+        <div className="grid md:grid-cols-4 grid-cols-1 bg-neutral-200 md:p-3 p-1 gap-4">
           <div className="flex flex-col items-center text-center">
             <img
               src="/logo.png"
@@ -114,7 +114,7 @@ function Footer() {
           target="_blank"
           href="https://fastwithkamran.vercel.app"
           rel="noopener noreferrer"
-          className="font-bold"
+          className="font-bold text-blue-700"
         >
           fastwithkamran
         </a>
