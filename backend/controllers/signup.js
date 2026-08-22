@@ -69,12 +69,13 @@ const handleUserSignUp = catchAsyncErrors(async (req, res, next) => {
 
 const handleGoogleAuth = catchAsyncErrors(async (req, res, next) => {
   try {
-    const { fullName, email, avator } = req.body;
+    const { fullName, email } = req.body;
 
     let user = await User.findOne({ email });
     // check if user already exists and want to login
     if (!user) {
-      avatorData = {
+    const avatorData = {
+        public_id: null,
         url: req.body.avator,
       };
 
@@ -85,7 +86,7 @@ const handleGoogleAuth = catchAsyncErrors(async (req, res, next) => {
       });
     }
 
-    const { _id } = user;
+    const { _id, avator } = user;
 
     const token = await createTokenForUser(user);
 
