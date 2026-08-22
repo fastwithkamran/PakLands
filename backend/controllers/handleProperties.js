@@ -3,6 +3,8 @@ const Property = require("../models/property");
 const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
 const ErrorHandler = require("../utils/ErrorHandler.js");
 
+const { uploadToCloudinary, deleteFromCloudinary } = require("../multer");
+
 const handleUserProperties = catchAsyncErrors(async (req, res, next) => {
   try {
     const id = req.params.id;
@@ -30,6 +32,14 @@ const handleUserProperties = catchAsyncErrors(async (req, res, next) => {
 
 const handleDeletePropety = catchAsyncErrors(async (req, res, next) => {
   try {
+    const propertyData = await Property.findById(req.params.id);
+
+    for (const image of propertyData.propertyImages) {
+      const existImagePath = image.public_id;
+
+      await deleteFromCloudinary(existImagePath);
+    }
+
     const result = await Property.findByIdAndDelete(req.params.id);
 
     if (result) {

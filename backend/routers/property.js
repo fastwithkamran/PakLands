@@ -5,25 +5,7 @@ const {
   checkForAuthenticationCookie,
 } = require("../middlewares/authentication");
 
-const multer = require("multer");
-const cloudinaryModule = require("cloudinary");
-const cloudinary = cloudinaryModule.v2;
-const CloudinaryStorage = require("multer-storage-cloudinary");
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinaryModule,
-  params: {
-    folder: "real-estate/properties",
-  },
-});
-
-const upload = multer({ storage: storage });
+const { upload } = require("../multer.js");
 
 const handleCreateProperty = require("../controllers/property");
 const {

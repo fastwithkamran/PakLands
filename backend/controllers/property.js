@@ -2,6 +2,7 @@ const Property = require("../models/property");
 
 const catchAsyncErrors = require("../utils/catchAsyncErrors.js");
 const ErrorHandler = require("../utils/ErrorHandler.js");
+const { uploadToCloudinary } = require("../multer");
 
 const handleCreateProperty = catchAsyncErrors(async (req, res, next) => {
   try {
@@ -27,12 +28,16 @@ const handleCreateProperty = catchAsyncErrors(async (req, res, next) => {
     const userId = req.user;
     const createdBy = userId._id;
 
-    const propertyImages =
-      req.files && req.files.length > 0
-        ? req.files.map((file) => file.secure_url)
-        : [
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhVmvwyjPCCOodYpjoSjqYhkhoXIXoX_8_pPBbItJluCyz0fQZrjqt6xI&s",
-          ];
+    let propertyImages = [];
+
+    const files = req.files;
+    propertyImages = await Promise.all(
+      files.map(async (file) => {
+        const result = await uploadToCloudinary(file.buffer, file.originalname);
+
+        return { public_id: result.public_id, url: result.secure_url };
+      }),
+    );
 
     const propertyData = {
       type,
