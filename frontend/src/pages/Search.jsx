@@ -39,6 +39,7 @@ function Search() {
   // get properties through search query from search box in navbar
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       const urlParams = new URLSearchParams(window.location.search);
       urlParams.set("searchTerm", searchTerm);
       const searchQuery = urlParams.toString();
@@ -64,6 +65,8 @@ function Search() {
         setLoading(false);
         setShowMore(false);
         toast.error(error.message);
+      } finally {
+        setLoading(false);
       }
     };
     fetchData();
@@ -263,216 +266,212 @@ function Search() {
 
   return (
     <>
-      {loading ? (
-        <Loader />
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full gap-2 md:min-h-screen">
-          <div className="border-r-2 border-slate-300 text-black p-2">
-            <form onSubmit={handleSubmit} className="font-semibold">
-              <div className="flex flex-col md:flex-row items-center gap-2 whitespace-nowrap">
-                <label>Search Term:</label>
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  id="searchTerm"
-                  className="border rounded-lg p-3 w-full"
-                  value={sidebarData.searchTerm ? sidebarData.searchTerm : ""}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full gap-2 md:min-h-screen">
+        <div className="border-r-2 border-slate-300 text-black p-2">
+          <form onSubmit={handleSubmit} className="font-semibold">
+            <div className="flex flex-col md:flex-row items-center gap-2 whitespace-nowrap">
+              <label>Search Term:</label>
+              <input
+                type="text"
+                placeholder="Search..."
+                id="searchTerm"
+                className="border rounded-lg p-3 w-full"
+                value={sidebarData.searchTerm ? sidebarData.searchTerm : ""}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="mt-6">
+              <div className="flex flex-wrap gap-2 items-center">
+                <label>Type:</label>
+                <div>
+                  <input
+                    type="checkbox"
+                    className="w-5"
+                    id="sell"
+                    checked={sidebarData.sell === true}
+                    onChange={handleChange}
+                  />
+                  <span>Sale</span>
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    id="rent"
+                    className="w-5"
+                    checked={sidebarData.rent === true}
+                    onChange={handleChange}
+                  />
+                  <span>Rent</span>
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    id="Residential (houses, flats)"
+                    className="w-5"
+                    checked={sidebarData.type === "Residential (houses, flats)"}
+                    onChange={handleChange}
+                  />
+                  <span>Residential</span>
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    id="Commercial (offices, shops)"
+                    className="w-5"
+                    checked={sidebarData.type === "Commercial (offices, shops)"}
+                    onChange={handleChange}
+                  />
+                  <span>Commercial</span>
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    className="w-5"
+                    id="Land/Plots"
+                    checked={sidebarData.type === "Land/Plots"}
+                    onChange={handleChange}
+                  />
+                  <span>Land/Plots</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <div className="flex flex-wrap gap-2">
+                <label>Amenities:</label>
+                <div>
+                  <input
+                    type="checkbox"
+                    className="w-5"
+                    id="parking"
+                    checked={sidebarData.parking === true}
+                    onChange={handleChange}
+                  />
+                  <span>Parking</span>
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    className="w-5"
+                    id="furnish"
+                    checked={sidebarData.furnish === true}
+                    onChange={handleChange}
+                  />
+                  <span>Furnished</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <div className="flex items-center gap-2">
+                <label>Sort:</label>
+                <select
                   onChange={handleChange}
+                  value={`${sidebarData.sort}_${sidebarData.order}`}
+                  id="sort_order"
+                  className="border rounded-lg bg-white px-2 w-[50%]"
+                >
+                  <option value="createdAt_desc">Latest</option>
+                  <option value="createdAt_asc">Oldest</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <div>
+                <label className="font-bold text-gray-600">
+                  Select Province
+                </label>
+                <Controller
+                  name="province"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      maxMenuHeight={200}
+                      options={[
+                        { value: "", label: "All" },
+                        ...provinces.map((p) => ({ value: p, label: p })),
+                      ]}
+                      value={
+                        field.value
+                          ? { value: field.value, label: field.value }
+                          : null
+                      }
+                      onChange={(selected) =>
+                        field.onChange(selected?.value ?? "")
+                      }
+                    />
+                  )}
                 />
               </div>
 
-              <div className="mt-6">
-                <div className="flex flex-wrap gap-2 items-center">
-                  <label>Type:</label>
-                  <div>
-                    <input
-                      type="checkbox"
-                      className="w-5"
-                      id="sell"
-                      checked={sidebarData.sell === true}
-                      onChange={handleChange}
-                    />
-                    <span>Sale</span>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="rent"
-                      className="w-5"
-                      checked={sidebarData.rent === true}
-                      onChange={handleChange}
-                    />
-                    <span>Rent</span>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="Residential (houses, flats)"
-                      className="w-5"
-                      checked={
-                        sidebarData.type === "Residential (houses, flats)"
+              <div>
+                <label className="font-bold text-gray-600">Select City</label>
+                <Controller
+                  name="city"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      maxMenuHeight={200}
+                      options={[
+                        { value: "", label: "All" },
+                        ...cities.map((c) => ({ value: c, label: c })),
+                      ]}
+                      value={
+                        field.value
+                          ? { value: field.value, label: field.value }
+                          : null
                       }
-                      onChange={handleChange}
-                    />
-                    <span>Residential</span>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="Commercial (offices, shops)"
-                      className="w-5"
-                      checked={
-                        sidebarData.type === "Commercial (offices, shops)"
+                      onChange={(selected) =>
+                        field.onChange(selected?.value ?? "")
                       }
-                      onChange={handleChange}
                     />
-                    <span>Commercial</span>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      className="w-5"
-                      id="Land/Plots"
-                      checked={sidebarData.type === "Land/Plots"}
-                      onChange={handleChange}
+                  )}
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-600">Select Area</label>
+                <Controller
+                  name="area"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      maxMenuHeight={200}
+                      options={[
+                        { value: "", label: "All" },
+                        ...areas.map((a) => ({ value: a, label: a })),
+                      ]}
+                      value={
+                        field.value
+                          ? { value: field.value, label: field.value }
+                          : null
+                      }
+                      onChange={(selected) =>
+                        field.onChange(selected?.value ?? "")
+                      }
                     />
-                    <span>Land/Plots</span>
-                  </div>
-                </div>
+                  )}
+                />
               </div>
+            </div>
 
-              <div className="mt-6">
-                <div className="flex flex-wrap gap-2">
-                  <label>Amenities:</label>
-                  <div>
-                    <input
-                      type="checkbox"
-                      className="w-5"
-                      id="parking"
-                      checked={sidebarData.parking === true}
-                      onChange={handleChange}
-                    />
-                    <span>Parking</span>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      className="w-5"
-                      id="furnish"
-                      checked={sidebarData.furnish === true}
-                      onChange={handleChange}
-                    />
-                    <span>Furnished</span>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-6 mb-3">
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 w-full rounded-lg hover:opacity-95 cursor-pointer"
+              >
+                {loading ? "Loading..." : "SEARCH"}
+              </button>
+            </div>
+          </form>
+        </div>
 
-              <div className="mt-6">
-                <div className="flex items-center gap-2">
-                  <label>Sort:</label>
-                  <select
-                    onChange={handleChange}
-                    value={`${sidebarData.sort}_${sidebarData.order}`}
-                    id="sort_order"
-                    className="border rounded-lg bg-white px-2 w-[50%]"
-                  >
-                    <option value="createdAt_desc">Latest</option>
-                    <option value="createdAt_asc">Oldest</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <div>
-                  <label className="font-bold text-gray-600">
-                    Select Province
-                  </label>
-                  <Controller
-                    name="province"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        maxMenuHeight={200}
-                        options={[
-                          { value: "", label: "All" },
-                          ...provinces.map((p) => ({ value: p, label: p })),
-                        ]}
-                        value={
-                          field.value
-                            ? { value: field.value, label: field.value }
-                            : null
-                        }
-                        onChange={(selected) =>
-                          field.onChange(selected?.value ?? "")
-                        }
-                      />
-                    )}
-                  />
-                </div>
-
-                <div>
-                  <label className="font-bold text-gray-600">Select City</label>
-                  <Controller
-                    name="city"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        maxMenuHeight={200}
-                        options={[
-                          { value: "", label: "All" },
-                          ...cities.map((c) => ({ value: c, label: c })),
-                        ]}
-                        value={
-                          field.value
-                            ? { value: field.value, label: field.value }
-                            : null
-                        }
-                        onChange={(selected) =>
-                          field.onChange(selected?.value ?? "")
-                        }
-                      />
-                    )}
-                  />
-                </div>
-
-                <div>
-                  <label className="font-bold text-gray-600">Select Area</label>
-                  <Controller
-                    name="area"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        maxMenuHeight={200}
-                        options={[
-                          { value: "", label: "All" },
-                          ...areas.map((a) => ({ value: a, label: a })),
-                        ]}
-                        value={
-                          field.value
-                            ? { value: field.value, label: field.value }
-                            : null
-                        }
-                        onChange={(selected) =>
-                          field.onChange(selected?.value ?? "")
-                        }
-                      />
-                    )}
-                  />
-                </div>
-              </div>
-
-              <div className="mt-6 mb-3">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="bg-slate-700 disabled:opacity-80 text-white font-bold p-3 w-full rounded-lg hover:opacity-95 cursor-pointer"
-                >
-                  {loading ? "Loading..." : "SEARCH"}
-                </button>
-              </div>
-            </form>
-          </div>
-
+        {loading ? (
+          <Loader />
+        ) : (
           <div className="flex flex-col col-span-1 lg:col-span-2">
             <h3 className="font-medium text-2xl ml-3 md:ml-0">
               Listing Results:{" "}
@@ -544,8 +543,8 @@ function Search() {
               </div>
             )}
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </>
   );
 }
