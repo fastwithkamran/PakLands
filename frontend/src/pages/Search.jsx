@@ -68,7 +68,7 @@ function Search() {
     };
     fetchData();
   }, [searchTerm]);
-  
+
   // update the sidebardata searchTerm, with reference to the query in searchbox in navbar
   useEffect(() => {
     const searchTermfromURL = searchParams.get("searchTerm") || "";
@@ -372,12 +372,10 @@ function Search() {
                   <label>Sort:</label>
                   <select
                     onChange={handleChange}
-                    defaultValue={"created_at_desc"}
+                    value={`${sidebarData.sort}_${sidebarData.order}`}
                     id="sort_order"
-                    className="border rounded-lg bg-white px-2"
+                    className="border rounded-lg bg-white px-2 w-[50%]"
                   >
-                    <option value="regularPrice_desc">Price high to low</option>
-                    <option value="regularPrice_asc">Price low to high</option>
                     <option value="createdAt_desc">Latest</option>
                     <option value="createdAt_asc">Oldest</option>
                   </select>
@@ -395,7 +393,10 @@ function Search() {
                     render={({ field }) => (
                       <Select
                         maxMenuHeight={200}
-                        options={provinces.map((p) => ({ value: p, label: p }))}
+                        options={[
+                          { value: "", label: "All" },
+                          ...provinces.map((p) => ({ value: p, label: p })),
+                        ]}
                         value={
                           field.value
                             ? { value: field.value, label: field.value }
@@ -417,7 +418,10 @@ function Search() {
                     render={({ field }) => (
                       <Select
                         maxMenuHeight={200}
-                        options={cities.map((c) => ({ value: c, label: c }))}
+                        options={[
+                          { value: "", label: "All" },
+                          ...cities.map((c) => ({ value: c, label: c })),
+                        ]}
                         value={
                           field.value
                             ? { value: field.value, label: field.value }
@@ -439,7 +443,10 @@ function Search() {
                     render={({ field }) => (
                       <Select
                         maxMenuHeight={200}
-                        options={areas.map((a) => ({ value: a, label: a }))}
+                        options={[
+                          { value: "", label: "All" },
+                          ...areas.map((a) => ({ value: a, label: a })),
+                        ]}
                         value={
                           field.value
                             ? { value: field.value, label: field.value }
