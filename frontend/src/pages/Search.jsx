@@ -68,10 +68,10 @@ function Search() {
     };
     fetchData();
   }, [searchTerm]);
-
+  
   // update the sidebardata searchTerm, with reference to the query in searchbox in navbar
   useEffect(() => {
-    const searchTermfromURL = searchParams.get("searchTerm");
+    const searchTermfromURL = searchParams.get("searchTerm") || "";
 
     const SetSearch = () => {
       setSideBarData({ ...sidebarData, searchTerm: searchTermfromURL });
