@@ -63,12 +63,14 @@ function Footer() {
               >
                 Terms and Conditions
               </Link>
-              <Link
-                to="/"
+              <a
+                target="_blank"
+                href="https://fastwithkamran.vercel.app"
+                rel="noopener noreferrer"
                 className="text-blue-500 flex justify-start cursor-pointer hover:text-red-700"
               >
                 Developer & Details
-              </Link>
+              </a>
             </div>
           </div>
 
