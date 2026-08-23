@@ -8,9 +8,13 @@ import {
   loginSuccess,
 } from "../redux/user/userSlice.js";
 import OAuth from "../components/OAuth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Signup() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const {
     register,
     handleSubmit,

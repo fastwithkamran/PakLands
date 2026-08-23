@@ -36,6 +36,10 @@ function Search() {
     order: "desc",
   });
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // get properties through search query from search box in navbar
   useEffect(() => {
     const fetchData = async () => {
@@ -495,7 +499,7 @@ function Search() {
                         alt="Image"
                         className="w-100 h-50 object-cover rounded-md "
                       />
-                      <h3 className="text-lg font-medium text-center mt-2">
+                      <h3 className="text-lg p-2 font-medium text-center mt-2 truncate overflow-hidden">
                         {listing.title}
                       </h3>
                       <p className="text-gray-700 flex items-center justify-center">

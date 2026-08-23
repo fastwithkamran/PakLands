@@ -1,6 +1,11 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
 
 function Home() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <div className="my-6 md:my-16 mx-6 sm:mx-12 lg:mx-24 flex flex-col md:flex-row">

@@ -8,6 +8,7 @@ import {
   loginStart,
   loginSuccess,
 } from "../redux/user/userSlice.js";
+import { useEffect } from "react";
 
 function Login() {
   const {
@@ -20,6 +21,10 @@ function Login() {
   const dispatch = useDispatch();
 
   const { loading } = useSelector((state) => state.user);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const onSubmit = async (data) => {
     try {

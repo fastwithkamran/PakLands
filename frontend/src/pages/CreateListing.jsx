@@ -34,6 +34,10 @@ function CreateListing() {
 
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // verify jwt
   useEffect(() => {
     const fetchData = async () => {

@@ -20,13 +20,17 @@ function Profile() {
   const { loading, currentUser } = useSelector((state) => state.user);
   const [Loading, setLoading] = useState(false);
   const [avatorURL, setAvatorURL] = useState(currentUser.avator.url);
-  
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {

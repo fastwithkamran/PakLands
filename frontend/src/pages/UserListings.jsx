@@ -13,6 +13,10 @@ function UserListings() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // is user authenticate
   useEffect(() => {
     const fetchData = async () => {
@@ -124,7 +128,7 @@ function UserListings() {
                     alt="Image"
                     className="w-100 h-50 object-cover rounded-md "
                   />
-                  <h3 className="text-lg font-medium text-center mt-2">
+                  <h3 className="text-lg font-medium text-center mt-2 truncate overflow-hidden p-2">
                     {property.title}
                   </h3>
                   <p className="text-gray-700 flex items-center justify-center">
