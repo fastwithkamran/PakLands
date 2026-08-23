@@ -480,7 +480,7 @@ function Search() {
               <hr className="mt-1 text-slate-300 border-2" />
 
               {!listings || listings.length === 0 ? (
-                <div className="font-bold md:text-2xl mx-auto h-50 md:h-screen flex items-center whitespace-nowrap">
+                <div className="font-bold md:text-2xl mx-auto h-50 md:h-screen flex justify-center items-center whitespace-nowrap">
                   <p>There are no properties at this time</p>
                 </div>
               ) : (
