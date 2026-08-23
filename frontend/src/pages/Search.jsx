@@ -469,81 +469,83 @@ function Search() {
           </form>
         </div>
 
-        {loading ? (
-          <Loader />
-        ) : (
-          <div className="flex flex-col col-span-1 lg:col-span-2">
-            <h3 className="font-medium text-2xl ml-3 md:ml-0">
-              Listing Results:{" "}
-            </h3>
-            <hr className="mt-1 text-slate-300 border-2" />
+        <div className="flex flex-col col-span-1 lg:col-span-2">
+          {loading ? (
+            <Loader />
+          ) : (
+            <div>
+              <h3 className="font-medium text-2xl ml-3 md:ml-0">
+                Listing Results:{" "}
+              </h3>
+              <hr className="mt-1 text-slate-300 border-2" />
 
-            {!listings || listings.length === 0 ? (
-              <div className="font-bold md:text-2xl mx-auto h-50 md:h-screen flex items-center whitespace-nowrap">
-                <p>There are no properties at this time</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 mt-3 w-full">
-                {listings.map((listing) => (
-                  <div
-                    key={listing._id}
-                    className="border border-gray-300 rounded-lg p-2 shadow-md w-fit"
-                  >
-                    <img
-                      src={listing.propertyImages[0].url}
-                      alt="Image"
-                      className="w-100 h-50 object-cover rounded-md "
-                    />
-                    <h3 className="text-lg font-medium text-center mt-2">
-                      {listing.title}
-                    </h3>
-                    <p className="text-gray-700 flex items-center justify-center">
-                      <FaLocationDot className="text-red-600" />
-                      {listing.city}, {listing.province}
-                    </p>
-                    <p className="text-medium text-gray-700 mt-2 text-start">
-                      Type: {listing.type}{" "}
-                    </p>
-                    <p className="text-medium text-slate-500 mt-4 text-start">
-                      {listing.price}
-                    </p>
-                    <div className="flex gap-6 text-sm text-green-600 mt-2">
-                      <p className="flex items-center gap-2">
-                        <FaBed />
-                        {listing.bedrooms} beds
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <FaBath />
-                        {listing.bathrooms} bathrooms
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <FaCouch />{" "}
-                        {listing.furnish ? "Furnished" : "UnFurnished"}
-                      </div>
-                    </div>
-                    <Link
-                      to={`/listing-page/${listing._id}`}
-                      className="mt-2 bg-blue-500 text-white flex justify-center py-2 rounded hover:bg-blue-600"
+              {!listings || listings.length === 0 ? (
+                <div className="font-bold md:text-2xl mx-auto h-50 md:h-screen flex items-center whitespace-nowrap">
+                  <p>There are no properties at this time</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-2 mt-3 w-full justify-items-center gap-10">
+                  {listings.map((listing) => (
+                    <div
+                      key={listing._id}
+                      className="border border-gray-300 rounded-lg p-2 shadow-md w-fit"
                     >
-                      View Details
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            )}
+                      <img
+                        src={listing.propertyImages[0].url}
+                        alt="Image"
+                        className="w-100 h-50 object-cover rounded-md "
+                      />
+                      <h3 className="text-lg font-medium text-center mt-2">
+                        {listing.title}
+                      </h3>
+                      <p className="text-gray-700 flex items-center justify-center">
+                        <FaLocationDot className="text-red-600" />
+                        {listing.city}, {listing.province}
+                      </p>
+                      <p className="text-medium text-gray-700 mt-2 text-start">
+                        Type: {listing.type}{" "}
+                      </p>
+                      <p className="text-medium text-slate-500 mt-4 text-start">
+                        {listing.price}
+                      </p>
+                      <div className="flex gap-6 text-sm text-green-600 mt-2">
+                        <p className="flex items-center gap-2">
+                          <FaBed />
+                          {listing.bedrooms} beds
+                        </p>
+                        <p className="flex items-center gap-2">
+                          <FaBath />
+                          {listing.bathrooms} bathrooms
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <FaCouch />{" "}
+                          {listing.furnish ? "Furnished" : "UnFurnished"}
+                        </div>
+                      </div>
+                      <Link
+                        to={`/listing-page/${listing._id}`}
+                        className="mt-2 bg-blue-500 text-white flex justify-center py-2 rounded hover:bg-blue-600"
+                      >
+                        View Details
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-            {showMore && (
-              <div className="text-center">
-                <button
-                  className="text-green-700 cursor-pointer mt-3"
-                  onClick={onShowMoreClick}
-                >
-                  Show More
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+              {showMore && (
+                <div className="text-center">
+                  <button
+                    className="text-green-700 cursor-pointer mt-3"
+                    onClick={onShowMoreClick}
+                  >
+                    Show More
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </>
   );
