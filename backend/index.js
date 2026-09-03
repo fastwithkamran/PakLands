@@ -8,7 +8,7 @@ const cookieParser = require("cookie-parser");
 const ErrorHandler = require("./middlewares/error.js");
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
 // CORS
 const allowedOrigins = [
@@ -117,11 +117,10 @@ app.use("/api/profile", profileRoute);
 // error handling
 app.use(ErrorHandler);
 
-if (process.env.NODE_ENV !== "production") {
-  // Local Host
-  app.listen(PORT, () => {
+if (require.main === module) {
+  app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
   });
-} else {
-  module.exports = app; // Vercel
 }
+
+module.exports = app;
