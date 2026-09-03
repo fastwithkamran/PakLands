@@ -1,0 +1,32 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.vercel
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.vercel
+      args:
+        VITE_FRONTEND_URL: ${VITE_FRONTEND_URL}
+        VITE_FIREBASE_API: ${VITE_FIREBASE_API}
+        VITE_FIREBASE_AUTHDOMAIN: ${VITE_FIREBASE_AUTHDOMAIN}
+        VITE_FIREBASE_PROJECTID: ${VITE_FIREBASE_PROJECTID}
+        VITE_FIREBASE_STORAGEBUCKET: ${VITE_FIREBASE_STORAGEBUCKET}
+        VITE_FIREBASE_MESSAGING: ${VITE_FIREBASE_MESSAGING}
+        VITE_FIREBASE_APPID: ${VITE_FIREBASE_APPID}
+        VITE_FIREBASE_MEASUREMENTID: ${VITE_FIREBASE_MEASUREMENTID}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
