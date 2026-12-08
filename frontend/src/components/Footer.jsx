@@ -22,19 +22,19 @@ function Footer() {
             <div className="flex flex-col">
               <Link
                 to="/search"
-                className="text-slate-600 cursor-pointer hover:text-red-700"
+                className="text-slate-600 cursor-pointer hover:text-blue-700 hover:underline"
               >
                 Home
               </Link>
               <Link
                 to="/login"
-                className="text-slate-600 cursor-pointer hover:text-red-700"
+                className="text-slate-600 cursor-pointer hover:text-blue-700 hover:underline"
               >
                 Login
               </Link>
               <Link
                 to="/profile"
-                className="text-slate-600 cursor-pointer hover:text-red-700"
+                className="text-slate-600 cursor-pointer hover:text-blue-700 hover:underline"
               >
                 Profile
               </Link>
@@ -46,13 +46,13 @@ function Footer() {
             <div className="flex flex-col items-center">
               <Link
                 to="/about"
-                className="text-slate-600 flex justify-start cursor-pointer hover:text-red-700"
+                className="text-slate-600 hover:text-blue-600 hover:underline flex justify-start cursor-pointer"
               >
                 About
               </Link>
               <Link
                 to="/search"
-                className="text-slate-600 flex justify-start cursor-pointer hover:text-red-700"
+                className="text-slate-600 hover:text-blue-600 hover:underline flex justify-start cursor-pointer"
               >
                 Listings
               </Link>
@@ -60,7 +60,7 @@ function Footer() {
                 target="_blank"
                 href="https://fastwithkamran.vercel.app"
                 rel="noopener noreferrer"
-                className="text-slate-600 flex justify-start cursor-pointer hover:text-red-700"
+                className="text-slate-600 hover:text-blue-600 hover:underline flex justify-start cursor-pointer"
               >
                 Developer
               </a>
