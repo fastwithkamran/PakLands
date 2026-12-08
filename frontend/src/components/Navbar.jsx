@@ -74,7 +74,12 @@ function Navbar() {
         <div className="flex justify-between items-center mx-auto p-3 max-w-6xl">
           <h1 className="md:w-50 w-25">
             <Link to="/">
-              <img src="/logo.png" alt="Logo" />
+              <p className="text-2xl md:text-3xl text-slate-900 font-extrabold">
+                Pak
+                <span className="text-2xl md:text-3xl text-blue-600 font-extrabold">
+                  Lands
+                </span>
+              </p>
             </Link>
           </h1>
           <form className="bg-slate-100 p-3 rounded-lg flex items-center">
@@ -90,13 +95,13 @@ function Navbar() {
             </button>
           </form>
           <ul className="flex gap-4 items-center">
-            <Link to="/">
-              <li className="hidden sm:inline text-slate-700 hover:underline">
+            <Link to="/search">
+              <li className="hidden sm:inline hover:text-blue-600 text-slate-700 hover:underline">
                 Home
               </li>
             </Link>
             <Link to="/about">
-              <li className="hidden sm:inline text-slate-700 hover:underline">
+              <li className="hidden sm:inline hover:text-blue-600 text-slate-700 hover:underline">
                 About
               </li>
             </Link>
@@ -152,7 +157,7 @@ function Navbar() {
               </div>
             ) : (
               <Link to="/login">
-                <li className="text-slate-700 hover:underline">Login</li>
+                <li className="text-slate-700 hover:text-blue-600 hover:underline">Login</li>
               </Link>
             )}
           </ul>
