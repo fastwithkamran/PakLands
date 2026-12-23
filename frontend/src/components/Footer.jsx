@@ -1,4 +1,10 @@
 import { Link } from "react-router";
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaWikipediaW,
+} from "react-icons/fa";
 
 function Footer() {
   return (
@@ -71,32 +77,20 @@ function Footer() {
             <h3 className="font-medium text-slate-900 text-2xl">Connect</h3>
             <div className="flex flex-row gap-2 mt-2">
               <a href="https://www.instagram.com">
-                <img
-                  className="w-8 h-8 rounded-2xl"
-                  src="https://img.freepik.com/premium-vector/instagram-logo_976174-11.jpg?semt=ais_hybrid&w=740&q=80"
-                />
+                <FaInstagram className="w-8 h-8 object-cover rounded-2xl" />
               </a>
 
-              <a href="https://www.facebook.com">
-                <img
-                  className="w-8 h-8 rounded-2xl"
-                  src="https://play-lh.googleusercontent.com/KCMTYuiTrKom4Vyf0G4foetVOwhKWzNbHWumV73IXexAIy5TTgZipL52WTt8ICL-oIo"
-                />
+              <a href="https://fastwithkamran.vercel.app">
+                <FaWikipediaW className="w-8 h-8 object-cover rounded-2xl" />
               </a>
             </div>
 
             <div className="flex flex-row gap-2 mt-2">
-              <a href="https://www.linkedin.com">
-                <img
-                  className="w-8 h-8 object-cover rounded-2xl"
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0bGEl9v47XieEtHyj0TqTr1tOXJmib-KHtw&s"
-                />
+              <a href="https://www.linkedin.com/in/fastwithkamran/">
+                <FaGithub className="w-8 h-8 object-cover rounded-2xl" />
               </a>
-              <a href="https://www.twitter.com">
-                <img
-                  className="w-8 h-8 rounded-2xl"
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/X_%28formerly_Twitter%29_logo_late_2025.svg/250px-X_%28formerly_Twitter%29_logo_late_2025.svg.png"
-                />
+              <a href="https://github.com/fastwithkamran">
+                <FaLinkedin className="w-8 h-8 object-cover rounded-2xl" />
               </a>
             </div>
           </div>
