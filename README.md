@@ -456,7 +456,7 @@ MIT License — see [LICENSE](https://github.com/fastwithkamran/PakLands/blob/ma
 **Kamran Ayaz**
 
 [![GitHub](https://img.shields.io/badge/GitHub-fastwithkamran-181717?style=flat-square&logo=github)](https://github.com/fastwithkamran)
-[![Live Demo](https://img.shields.io/badge/Live-PakLands-00C851?style=flat-square&logo=vercel)](https://paklands-realestate-project.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live-PakLands-00C851?style=flat-square&logo=vercel)](https://paklands-fastwithkamran.vercel.app/)
 
 ---
 
