@@ -4,7 +4,7 @@
 
 ### Full-Stack MERN property listing platform with Google Auth, cascading location filters, and cloud image storage
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-green?style=for-the-badge&logo=vercel)](https://paklands-realestate-project.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-green?style=for-the-badge&logo=vercel)](https://paklands-fastwithkamran.vercel.app)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](https://github.com/fastwithkamran/PakLands/blob/main/LICENSE)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20v5-339933?style=for-the-badge&logo=node.js)](https://nodejs.org)
