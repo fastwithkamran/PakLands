@@ -24,9 +24,7 @@ function Signup() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const [avatorURL, setAvatorURL] = useState(
-    "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-image-182145777.jpg",
-  );
+  const [avatorURL, setAvatorURL] = useState("/user-default.jpg");
 
   const { loading } = useSelector((state) => state.user);
 
