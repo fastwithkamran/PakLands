@@ -24,7 +24,7 @@ function Footer() {
                 to="/search"
                 className="text-slate-600 cursor-pointer hover:text-blue-700 hover:underline"
               >
-                Home
+                Search
               </Link>
               <Link
                 to="/login"
@@ -33,10 +33,10 @@ function Footer() {
                 Login
               </Link>
               <Link
-                to="/profile"
+                to="/"
                 className="text-slate-600 cursor-pointer hover:text-blue-700 hover:underline"
               >
-                Profile
+                Home
               </Link>
             </div>
           </div>
