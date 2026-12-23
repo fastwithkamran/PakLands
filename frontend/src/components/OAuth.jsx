@@ -4,6 +4,7 @@ import { app } from "../firebase.js";
 import { useDispatch } from "react-redux";
 import { loginSuccess, loginFailure } from "../redux/user/userSlice.js";
 import { useNavigate } from "react-router";
+import { FcGoogle } from "react-icons/fc";
 
 function OAuth() {
   const navigate = useNavigate();
@@ -43,8 +44,9 @@ function OAuth() {
     <button
       type="button"
       onClick={handleGoogleClick}
-      className="bg-red-700 text-white p-3 flex-nowrap rounded-lg uppercase hover:opacity-65"
+      className="flex items-center justify-center gap-2 bg-slate-300 text-slate-700 font-bold p-3 flex-nowrap rounded-lg uppercase hover:opacity-65"
     >
+      <FcGoogle className="text-xl" />
       Continue with Google
     </button>
   );
